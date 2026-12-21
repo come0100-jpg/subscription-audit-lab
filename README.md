@@ -4,6 +4,7 @@
 
 - 라이브: https://come0100-jpg.github.io/subscription-audit-lab/
 - 저장소: https://github.com/come0100-jpg/subscription-audit-lab (공개, `main` 브랜치 `/(root)` GitHub Pages)
+- 최종 자산 버전 `?v=20261221e`, Service Worker `sal-v5` (커밋 `d748918`) — 상세 검증 기록은 `evidence/verification-2026-12-21.md`
 
 ## 탭 구성
 
