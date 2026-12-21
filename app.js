@@ -20,12 +20,12 @@
   var MONEY_IDS = ['be-fee', 'be-alt', 'an-monthly', 'an-annual', 'sh-shared', 'sh-individual'];
 
   var CATS = [
-    { key: 'streaming', labelKey: 'catStreaming', color: '#6366f1' },
-    { key: 'ai', labelKey: 'catAi', color: '#0ea5e9' },
-    { key: 'cloud', labelKey: 'catCloud', color: '#14b8a6' },
-    { key: 'shopping', labelKey: 'catShopping', color: '#f59e0b' },
-    { key: 'music', labelKey: 'catMusic', color: '#ec4899' },
-    { key: 'living', labelKey: 'catLiving', color: '#8b5cf6' }
+    { key: 'streaming', labelKey: 'catStreaming', shortKey: 'catStreamingShort', color: '#6366f1' },
+    { key: 'ai', labelKey: 'catAi', shortKey: 'catAiShort', color: '#0ea5e9' },
+    { key: 'cloud', labelKey: 'catCloud', shortKey: 'catCloudShort', color: '#14b8a6' },
+    { key: 'shopping', labelKey: 'catShopping', shortKey: 'catShoppingShort', color: '#f59e0b' },
+    { key: 'music', labelKey: 'catMusic', shortKey: 'catMusicShort', color: '#ec4899' },
+    { key: 'living', labelKey: 'catLiving', shortKey: 'catLivingShort', color: '#8b5cf6' }
   ];
 
   /* Typical 2026 list prices as starting points (editable per item). */
@@ -138,6 +138,12 @@
     catShopping: ['Shopping membership', '쇼핑 멤버십'],
     catMusic: ['Music', '음악'],
     catLiving: ['Fitness & living', '헬스·생활 고정비'],
+    catStreamingShort: ['OTT·video', 'OTT·영상'],
+    catAiShort: ['AI tools', 'AI 도구'],
+    catCloudShort: ['Cloud', '클라우드'],
+    catShoppingShort: ['Shopping', '쇼핑'],
+    catMusicShort: ['Music', '음악'],
+    catLivingShort: ['Living', '생활'],
 
     /* ---------- Presets ---------- */
     presetNetflix: ['Netflix (KR)', '넷플릭스 (KR)'],
@@ -500,7 +506,7 @@
     var out = '';
     for (var i = 0; i < CATS.length; i++) {
       var c = CATS[i];
-      out += '<option value="' + c.key + '"' + (c.key === selected ? ' selected' : '') + '>' + esc(t(c.labelKey)) + '</option>';
+      out += '<option value="' + c.key + '"' + (c.key === selected ? ' selected' : '') + '>' + esc(t(c.shortKey)) + '</option>';
     }
     return out;
   }

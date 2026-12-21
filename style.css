@@ -637,7 +637,7 @@ html[data-theme="dark"] .verdict-cancel { background: #3b1212; }
 .gumroad-card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .checklist li .chk { border-radius: 4px; }
 @media (max-width: 860px) {
-  .item-row { grid-template-columns: minmax(0, 1fr) 84px 56px; grid-template-areas: "name name name" "cat price cur" "cancel cancel remove"; row-gap: 6px; padding: 10px 6px; }
+  .item-row { grid-template-columns: minmax(0, 1fr) 78px 80px; grid-template-areas: "name name name" "cat price cur" "cancel cancel remove"; row-gap: 6px; padding: 10px 6px; }
   .item-row .item-cancel-wrap { justify-self: start; }
   .item-row .item-remove { justify-self: end; width: 100%; height: 32px; }
 }
