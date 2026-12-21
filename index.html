@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DNGVSZ3SN9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DNGVSZ3SN9');
+  </script>
+  <meta name="google-site-verification" content="7sjiQkniqBEq8O-aoL6-lUir7AMXsJ01keIUMbL_LYg">
+  <title>Subscription &amp; Recurring Cost Audit Lab — Subscription Audit, Break-even &amp; Annual Plan Calculator</title>
+  <meta name="description" content="List your OTT, AI, cloud, membership, music and gym subscriptions to see monthly, yearly and 5-year totals, break-even cost per use, monthly vs annual savings and a printable cleanup report. Everything runs in your browser and your inputs are never sent.">
+  <meta name="robots" content="index,follow">
+  <meta name="keywords" content="subscription calculator, subscription audit, recurring expenses, subscription tracker, cost per use, break-even calculator, monthly vs annual, family plan split, fixed cost calculator, 구독료 계산기, 구독료 점검, 본전 계산기, 고정비 계산, 연간 결제 비교, 가족 요금제 분담">
+  <link rel="canonical" href="https://come0100-jpg.github.io/subscription-audit-lab/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Subscription &amp; Recurring Cost Audit Lab">
+  <meta property="og:title" content="Subscription &amp; Recurring Cost Audit Lab — Subscription Audit, Break-even &amp; Annual Plan Calculator">
+  <meta property="og:description" content="See what your subscriptions really cost per month, per year and over 5 years — find cancel candidates, break-even uses per month, and annual or shared plan savings.">
+  <meta property="og:url" content="https://come0100-jpg.github.io/subscription-audit-lab/">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#4338ca">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234338ca'/%3E%3Crect x='10' y='24' width='44' height='24' rx='5' fill='%23ffffff'/%3E%3Crect x='10' y='29' width='44' height='5' fill='%234338ca'/%3E%3Ccircle cx='48' cy='18' r='11' fill='%23ffffff'/%3E%3Cpath d='M42 18a6 6 0 1 1 3 5' fill='none' stroke='%234338ca' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M44 11l4 2-1 5z' fill='%234338ca'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Subscription Audit Lab">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="style.css?v=20261221a">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Subscription & Recurring Cost Audit Lab — Subscription Audit & Break-even Calculator",
+    "url": "https://come0100-jpg.github.io/subscription-audit-lab/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "inLanguage": ["en", "ko"],
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "featureList": [
+      "Subscription and recurring bill audit with presets, custom items, cancel candidates, category share and 5-year cost",
+      "Break-even and cost-per-use calculator with a keep / cancel verdict",
+      "Monthly vs annual billing comparison with mid-term break-even months",
+      "Family or shared plan per-person split comparison",
+      "Printable and copyable subscription cleanup report; installable offline web app (PWA); English and Korean"
+    ],
+    "description": "Free calculator to audit subscriptions and recurring bills: monthly, yearly and 5-year totals, cancel savings, break-even cost per use, monthly vs annual plans and shared plan splits. All calculations run in your browser.",
+    "publisher": { "@type": "Organization", "name": "Everyday Smart Living", "url": "https://everydaysmartliving-tips.blogspot.com" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipLink">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" id="top" aria-label="Subscription &amp; Recurring Cost Audit Lab">
+        <span class="brand-mark" aria-hidden="true">💳</span>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brand">Subscription &amp; Recurring Cost Audit Lab</span>
+          <span class="brand-tag" data-i18n="brandTag">Subscription audit · Break-even · Annual plans</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language">
+          <span id="lang-label">한국어</span>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span class="theme-label" id="theme-label" data-i18n="themeDark">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="hero-kicker" data-i18n="heroKicker">Household budgeting reference · 2026</p>
+        <h1 class="hero-title" data-i18n="heroTitle">See every subscription and recurring bill in one place</h1>
+        <p class="hero-sub" data-i18n="heroSub">Add your OTT, AI tools, cloud storage, memberships, music, gym and other fixed costs to see monthly, yearly and 5-year totals, mark what to cancel for instant savings, calculate the break-even cost per use, and compare monthly vs annual or shared family plans.</p>
+        <ul class="hero-chips">
+          <li data-i18n="heroChip1">Subscription audit</li>
+          <li data-i18n="heroChip2">Break-even cost per use</li>
+          <li data-i18n="heroChip3">Monthly vs annual · sharing</li>
+          <li data-i18n="heroChip4">Cleanup report</li>
+        </ul>
+        <p class="hero-notice"><span class="notice-mark" aria-hidden="true">i</span><span data-i18n="heroNotice">Plan prices, discounts and exchange rates change often. These results are estimates for household budgeting, not financial advice — check the current price on each service or plan page before deciding.</span></p>
+      </div>
+    </section>
+
+    <nav class="tab-nav-wrap" aria-label="Calculator tabs">
+      <div class="container">
+        <div class="tab-nav" role="tablist" aria-label="Choose a calculator">
+          <button class="tab-btn active" type="button" role="tab" id="tab-btn-audit" aria-controls="panel-audit" aria-selected="true" data-tab="audit">
+            <span class="tab-no">01</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tabAudit">Audit &amp; bills</span><span class="tab-sub" data-i18n="tabAuditSub">Monthly · yearly · 5-year</span></span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="tab-btn-breakeven" aria-controls="panel-breakeven" aria-selected="false" tabindex="-1" data-tab="breakeven">
+            <span class="tab-no">02</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tabBreakeven">Break-even</span><span class="tab-sub" data-i18n="tabBreakevenSub">Cost per use</span></span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="tab-btn-annual" aria-controls="panel-annual" aria-selected="false" tabindex="-1" data-tab="annual">
+            <span class="tab-no">03</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tabAnnual">Annual &amp; sharing</span><span class="tab-sub" data-i18n="tabAnnualSub">Yearly plan · split</span></span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" id="tab-btn-summary" aria-controls="panel-summary" aria-selected="false" tabindex="-1" data-tab="summary">
+            <span class="tab-no">04</span>
+            <span class="tab-text"><span class="tab-name" data-i18n="tabSummary">Cleanup report</span><span class="tab-sub" data-i18n="tabSummarySub">Copy · print</span></span>
+          </button>
+        </div>
+        <div class="currency-bar" role="group" aria-labelledby="cur-bar-label">
+          <span class="currency-bar-label" id="cur-bar-label" data-i18n="curLabel">Display currency</span>
+          <div class="seg" role="radiogroup" aria-labelledby="cur-bar-label">
+            <label><input type="radio" name="cur-display" value="KRW" checked><span data-i18n="curKRW">KRW ₩</span></label>
+            <label><input type="radio" name="cur-display" value="USD"><span data-i18n="curUSD">USD $</span></label>
+          </div>
+          <label class="fx-field" for="fx-rate"><span data-i18n="fxLabel">1 USD =</span><input type="number" id="fx-rate" inputmode="decimal" min="1" max="100000" step="10" value="1400"><span data-i18n="fxUnit">KRW</span></label>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ===================== 01 AUDIT ===================== -->
+    <section class="tab-panel active" id="panel-audit" data-panel="audit" role="tabpanel" aria-labelledby="tab-btn-audit">
+      <div class="container">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="auditTitle">Subscription &amp; recurring cost audit</h2>
+          <p class="panel-lead" data-i18n="auditLead">List the subscriptions and recurring bills you pay, tick the ones you are thinking of cancelling, and see your monthly, yearly and 5-year totals with a category breakdown. Amounts can be mixed in KRW and USD — the display currency converts everything at the rate above.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="card">
+            <h3 class="card-title"><span class="step-dot">1</span><span data-i18n="auditInputTitle">Your subscriptions &amp; recurring bills</span></h3>
+
+            <div class="preset-panel">
+              <p class="preset-panel-title" data-i18n="presetTitle">Quick add a common subscription</p>
+              <div class="preset-row" id="preset-row">
+                <button type="button" class="preset-btn preset-add" data-preset="netflix" data-i18n="presetNetflix">Netflix (KR)</button>
+                <button type="button" class="preset-btn preset-add" data-preset="disney" data-i18n="presetDisney">Disney+ (KR)</button>
+                <button type="button" class="preset-btn preset-add" data-preset="youtube" data-i18n="presetYoutube">YouTube Premium (KR)</button>
+                <button type="button" class="preset-btn preset-add" data-preset="prime" data-i18n="presetPrime">Amazon Prime (US)</button>
+                <button type="button" class="preset-btn preset-add" data-preset="chatgpt" data-i18n="presetChatgpt">ChatGPT Plus</button>
+                <button type="button" class="preset-btn preset-add" data-preset="claude" data-i18n="presetClaude">Claude Pro</button>
+                <button type="button" class="preset-btn preset-add" data-preset="gemini" data-i18n="presetGemini">Google AI Pro</button>
+                <button type="button" class="preset-btn preset-add" data-preset="icloud" data-i18n="presetIcloud">iCloud+ 50GB</button>
+                <button type="button" class="preset-btn preset-add" data-preset="googleone" data-i18n="presetGoogleone">Google One 100GB</button>
+                <button type="button" class="preset-btn preset-add" data-preset="coupang" data-i18n="presetCoupang">Coupang Wow (KR)</button>
+                <button type="button" class="preset-btn preset-add" data-preset="naverplus" data-i18n="presetNaverplus">Naver Plus (KR)</button>
+                <button type="button" class="preset-btn preset-add" data-preset="melon" data-i18n="presetMelon">Melon (KR)</button>
+                <button type="button" class="preset-btn preset-add" data-preset="spotify" data-i18n="presetSpotify">Spotify Premium (US)</button>
+                <button type="button" class="preset-btn preset-add" data-preset="gym" data-i18n="presetGym">Gym membership</button>
+                <button type="button" class="preset-btn preset-add" data-preset="water" data-i18n="presetWater">Water purifier rental</button>
+              </div>
+            </div>
+
+            <div class="item-head" aria-hidden="true">
+              <span data-i18n="itemColName">Item</span>
+              <span data-i18n="itemColCat">Category</span>
+              <span data-i18n="itemColPrice">Monthly price</span>
+              <span data-i18n="itemColCur">Currency</span>
+              <span data-i18n="itemColCancel">Cancel</span>
+              <span></span>
+            </div>
+            <div id="audit-items"></div>
+            <p class="item-empty" id="item-empty" hidden data-i18n="itemEmpty">No items yet. Tap a preset above or add an item.</p>
+            <div class="item-actions">
+              <button type="button" class="btn btn-primary" id="add-item" data-i18n="addItemBtn">+ Add an item</button>
+              <button type="button" class="btn" id="load-sample" data-i18n="loadSampleBtn">Load sample household</button>
+              <button type="button" class="btn" id="clear-items" data-i18n="clearBtn">Clear all</button>
+            </div>
+            <p class="card-sub" data-i18n="auditStorageNote">Saved only in this browser (localStorage). Nothing is sent anywhere.</p>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <div class="result-head">
+              <span class="result-badge" data-i18n="resultBadge">Audit result</span>
+              <h3 class="result-title" data-i18n="auditResultTitle">Monthly &amp; yearly totals</h3>
+            </div>
+            <div class="result-total">
+              <span class="result-total-label" data-i18n="auditMonthlyLabel">Monthly total</span>
+              <strong class="result-total-value" id="audit-monthly">—</strong>
+              <span class="result-status" id="audit-status"></span>
+            </div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label" data-i18n="auditYearly">Yearly total</span><span class="metric-value" id="audit-yearly">—</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="audit5y">5-year total</span><span class="metric-value" id="audit-5y">—</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="audit5yInvest">5-year if invested at 5%/yr</span><span class="metric-value" id="audit-5y-invest">—</span><span class="metric-sub" data-i18n="audit5yInvestSub">monthly deposits, compounded monthly</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="auditCancelSavings">Cancel savings / mo</span><span class="metric-value" id="audit-savings-mo">—</span><span class="metric-sub" id="audit-savings-yr"></span></div>
+            </div>
+            <p class="breakdown-title" data-i18n="auditCatsTitle">Share by category</p>
+            <div class="cat-bars" id="audit-cats"></div>
+            <p class="breakdown-title" style="margin-top:16px;" data-i18n="auditCancelTitle">Cancel candidates</p>
+            <ul class="cancel-list" id="audit-cancel-list"></ul>
+            <p class="result-note" data-i18n="auditNote">The invested 5-year figure assumes the monthly total is invested every month at a 5% annual return compounded monthly (future value of an annuity) — not a guaranteed return. Plan prices and exchange rates change, so check each service's current price before deciding.</p>
+          </div>
+        </div>
+
+        <div class="facts-grid">
+          <div class="fact"><span class="fact-no">01</span><p data-i18n="auditFact1">A ₩20,000-a-month subscription is ₩240,000 a year and ₩1,200,000 over five years before any price rise.</p></div>
+          <div class="fact"><span class="fact-no">02</span><p data-i18n="auditFact2">Tick “Cancel” on any item you are considering dropping — the savings, the yearly figure and the after-cancellation monthly total update instantly.</p></div>
+          <div class="fact"><span class="fact-no">03</span><p data-i18n="auditFact3">Mixed currencies are converted with the 1 USD rate you set above (default 1,400 KRW). Change it to match today's rate.</p></div>
+          <div class="fact"><span class="fact-no">04</span><p data-i18n="auditFact4">Preset prices are typical 2026 list prices for Korea and the US; they are starting points only and can be edited per item.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 02 BREAKEVEN ===================== -->
+    <section class="tab-panel" id="panel-breakeven" data-panel="breakeven" role="tabpanel" aria-labelledby="tab-btn-breakeven" hidden>
+      <div class="container">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="beTitle">Break-even &amp; cost-per-use calculator</h2>
+          <p class="panel-lead" data-i18n="beLead">Enter what you pay each month, how many times you actually use it, and what a single use would cost without subscribing (a movie ticket, a single purchase, a day pass). You'll see the real cost per use, the minimum uses to break even, and whether to keep or cancel.</p>
+        </div>
+        <div class="panel-grid">
+          <div class="card">
+            <h3 class="card-title"><span class="step-dot">1</span><span data-i18n="beInputTitle">Break-even inputs</span></h3>
+            <form id="breakeven-form" autocomplete="off" novalidate>
+              <div class="field">
+                <label class="field-label" for="be-fee" data-i18n="beFeeLabel">Monthly fee</label>
+                <input type="number" id="be-fee" inputmode="decimal" min="0" step="100" value="17000">
+                <span class="field-hint" data-i18n="beFeeHint">In the display currency selected above (KRW ₩ / USD $).</span>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label class="field-label" for="be-uses" data-i18n="beUsesLabel">Uses per month</label>
+                  <input type="number" id="be-uses" inputmode="decimal" min="0" step="0.5" value="8">
+                  <span class="field-hint" data-i18n="beUsesHint">How many times you really used it last month.</span>
+                </div>
+                <div class="field">
+                  <label class="field-label" for="be-alt" data-i18n="beAltLabel">One-off cost per use</label>
+                  <input type="number" id="be-alt" inputmode="decimal" min="0" step="100" value="5000">
+                  <span class="field-hint" data-i18n="beAltHint">e.g. a movie ticket, single purchase or day pass.</span>
+                </div>
+              </div>
+              <p class="field-label" style="margin-top:2px;" data-i18n="bePresetLabel">Fill an example</p>
+              <div class="preset-row">
+                <button type="button" class="preset-btn example-btn" data-be-example="streaming" data-i18n="bePresetStreaming">Streaming example</button>
+                <button type="button" class="preset-btn example-btn" data-be-example="gym" data-i18n="bePresetGym">Gym example</button>
+              </div>
+            </form>
+            <p class="card-sub" data-i18n="beFormSub">One-off cost per use is what you would pay if you did not subscribe — for example a rental price or a single ticket.</p>
+          </div>
+
+          <div class="card result-card" aria-live="polite">
+            <div class="result-head">
+              <span class="result-badge" data-i18n="resultBadge">Audit result</span>
+              <h3 class="result-title" data-i18n="beResultTitle">Cost per use &amp; break-even</h3>
+            </div>
+            <div class="result-total">
+              <span class="result-total-label" data-i18n="bePerUseLabel">Actual cost per use</span>
+              <strong class="result-total-value" id="be-per-use">—</strong>
+              <span class="verdict-pill verdict-none" id="be-verdict">—</span>
+            </div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label" data-i18n="beMonthlyFee">Monthly fee</span><span class="metric-value" id="be-out-fee">—</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="beBreakevenUses">Minimum uses to break even</span><span class="metric-value" id="be-breakeven">—</span><span class="metric-sub" data-i18n="beBreakevenSub">uses per month</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="beUtilization">Usage vs break-even</span><span class="metric-value" id="be-utilization">—</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="beOneOffMonthly">One-off cost if paid per use</span><span class="metric-value" id="be-once">—</span><span class="metric-sub" data-i18n="beOneOffMonthlySub">per month</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="beDiff">Subscription saves / loses per month</span><span class="metric-value" id="be-diff">—</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="beDiffYear">Per year</span><span class="metric-value" id="be-diff-year">—</span></div>
+            </div>
+            <p class="result-explain" id="be-explain"></p>
+            <p class="result-note" data-i18n="beNote">Minimum uses to break even = monthly fee ÷ one-off cost per use, rounded up. Verdict: “Keep recommended” when monthly uses are at least 20% above break-even, “Borderline” when they only just clear it, and “Consider cancelling or paying per use” below break-even.</p>
+          </div>
+        </div>
+
+        <div class="facts-grid">
+          <div class="fact"><span class="fact-no">01</span><p data-i18n="beFact1">A ₩17,000 monthly subscription used 8 times costs ₩2,125 per use. If one-off use costs ₩5,000, the subscription saves you ₩23,000 a month.</p></div>
+          <div class="fact"><span class="fact-no">02</span><p data-i18n="beFact2">Break-even uses = monthly fee ÷ one-off cost per use, rounded up. At ₩17,000 vs ₩5,000, you need 4 uses a month (₩20,000 in one-off value) to come out ahead.</p></div>
+          <div class="fact"><span class="fact-no">03</span><p data-i18n="beFact3">Gym example: ₩50,000 a month with a ₩15,000 day pass breaks even at 4 visits. At 2 visits you pay ₩25,000 per visit — cancelling saves ₩20,000 a month.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 03 ANNUAL ===================== -->
+    <section class="tab-panel" id="panel-annual" data-panel="annual" role="tabpanel" aria-labelledby="tab-btn-annual" hidden>
+      <div class="container">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="anTitle">Monthly vs annual billing &amp; shared plan comparison</h2>
+          <p class="panel-lead" data-i18n="anLead">Compare paying monthly with a discounted annual lump sum — including how many months you must keep it for the annual plan to pay off — and check whether splitting a family or shared plan beats everyone paying for individual plans.</p>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <h3 class="card-title"><span class="step-dot">A</span><span data-i18n="anCardTitle">Monthly vs annual billing</span></h3>
+            <form id="annual-form" autocomplete="off" novalidate>
+              <div class="field-row">
+                <div class="field">
+                  <label class="field-label" for="an-monthly" data-i18n="anMonthlyLabel">Monthly price</label>
+                  <input type="number" id="an-monthly" inputmode="decimal" min="0" step="100" value="17000">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="an-annual" data-i18n="anAnnualLabel">Annual price (paid once)</label>
+                  <input type="number" id="an-annual" inputmode="decimal" min="0" step="1000" value="170000">
+                </div>
+              </div>
+              <div class="preset-row">
+                <button type="button" class="preset-btn example-btn" data-an-example="streaming" data-i18n="anExampleBtn">Streaming example</button>
+              </div>
+            </form>
+            <div class="result-total">
+              <span class="result-total-label" data-i18n="anSaving">Yearly saving with annual</span>
+              <strong class="result-total-value" id="an-saving">—</strong>
+              <span class="verdict-pill verdict-none" id="an-verdict">—</span>
+            </div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label" data-i18n="anEffMonthly">Effective monthly cost on annual</span><span class="metric-value" id="an-eff-monthly">—</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="anYearMonthly">Yearly cost if paying monthly</span><span class="metric-value" id="an-year-monthly">—</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="anDiscount">Discount vs monthly</span><span class="metric-value" id="an-discount">—</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="anBeMonths">Mid-term break-even (months)</span><span class="metric-value" id="an-breakeven">—</span><span class="metric-sub" data-i18n="anBeSub">keep it this long or longer and annual wins</span></div>
+            </div>
+            <p class="result-explain" id="an-explain"></p>
+            <p class="result-note" data-i18n="anNote">Mid-term break-even = annual price ÷ monthly price, rounded up: keep the annual plan that many months or longer and it costs the same or less than paying monthly. If you would cancel earlier, monthly was cheaper. Annual plans are usually non-refundable, so also check the refund policy.</p>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title"><span class="step-dot">B</span><span data-i18n="shCardTitle">Family / shared plan split</span></h3>
+            <form id="shared-form" autocomplete="off" novalidate>
+              <div class="field">
+                <label class="field-label" for="sh-shared" data-i18n="shSharedLabel">Shared plan total per month</label>
+                <input type="number" id="sh-shared" inputmode="decimal" min="0" step="100" value="17000">
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label class="field-label" for="sh-people" data-i18n="shPeopleLabel">People sharing</label>
+                  <input type="number" id="sh-people" inputmode="numeric" min="1" max="20" step="1" value="4">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="sh-individual" data-i18n="shIndividualLabel">Individual plan per person / mo</label>
+                  <input type="number" id="sh-individual" inputmode="decimal" min="0" step="100" value="7000">
+                </div>
+              </div>
+              <div class="preset-row">
+                <button type="button" class="preset-btn example-btn" data-sh-example="family" data-i18n="shExampleBtn">Family plan example</button>
+              </div>
+            </form>
+            <div class="result-total">
+              <span class="result-total-label" data-i18n="shPerPerson">Per person on the shared plan</span>
+              <strong class="result-total-value" id="sh-per-person">—</strong>
+              <span class="verdict-pill verdict-none" id="sh-verdict">—</span>
+            </div>
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-label" data-i18n="shIndTotal">Total if everyone pays individually</span><span class="metric-value" id="sh-ind-total">—</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="shSaveMo">Monthly saving vs individual</span><span class="metric-value" id="sh-save-mo">—</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="shSavePerson">Saving per person / mo</span><span class="metric-value" id="sh-save-person">—</span></div>
+              <div class="metric"><span class="metric-label" data-i18n="shSaveYr">Yearly saving</span><span class="metric-value" id="sh-save-yr">—</span></div>
+            </div>
+            <p class="result-explain" id="sh-explain"></p>
+            <p class="result-note" data-i18n="shNote">Check the plan's terms first: many family or shared plans require everyone to live at the same address and limit how many people can join.</p>
+          </div>
+        </div>
+
+        <div class="facts-grid">
+          <div class="fact"><span class="fact-no">01</span><p data-i18n="anFact1">Annual discount = (monthly × 12 − annual) ÷ (monthly × 12). ₩17,000 a month vs ₩170,000 a year is ₩34,000 saved — about 16.7%.</p></div>
+          <div class="fact"><span class="fact-no">02</span><p data-i18n="anFact2">Mid-term break-even for ₩17,000 monthly vs ₩170,000 annual is 10 months: quit before month 10 and paying monthly would have cost less.</p></div>
+          <div class="fact"><span class="fact-no">03</span><p data-i18n="anFact3">A ₩17,000 family plan split 4 ways is ₩4,250 per person — against ₩7,000 each for individual plans, that saves ₩11,000 a month (₩132,000 a year) in total.</p></div>
+          <div class="fact"><span class="fact-no">04</span><p data-i18n="anFact4">Shared plans often include separate profiles but one billing owner. Agree in advance who pays and how the others reimburse each month.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 04 SUMMARY ===================== -->
+    <section class="tab-panel" id="panel-summary" data-panel="summary" role="tabpanel" aria-labelledby="tab-btn-summary" hidden>
+      <div class="container">
+        <div class="panel-head">
+          <h2 class="panel-title" data-i18n="sumTitle">Subscription cleanup report</h2>
+          <p class="panel-lead" data-i18n="sumLead">Everything from the three calculators in one card: current recurring cost, cancellation savings, break-even checks and annual or shared plan savings. Copy it into your notes or print it out.</p>
+        </div>
+
+        <div class="card">
+          <div class="summary-head">
+            <h3 class="summary-head-title" data-i18n="sumReportTitle">Subscription cleanup report</h3>
+            <p class="summary-date" id="sum-date"></p>
+          </div>
+          <div class="summary-report">
+            <div class="summary-block">
+              <div class="summary-block-head">
+                <h4 class="summary-block-title" data-i18n="sumBlock1">Recurring cost</h4>
+                <a class="summary-edit" href="#audit" data-i18n="sumEdit1">Edit</a>
+              </div>
+              <p class="summary-big" id="sum-monthly">—</p>
+              <p class="summary-sub"><span id="sum-items-count"></span> · <span data-i18n="sumMonthlySub">per month</span></p>
+              <ul class="summary-list">
+                <li><span class="s-label" data-i18n="sumYearly">Yearly total</span><span class="s-value" id="sum-yearly">—</span></li>
+                <li><span class="s-label" data-i18n="sum5y">5-year total</span><span class="s-value" id="sum-5y">—</span></li>
+                <li><span class="s-label" data-i18n="sumCancelMo">Cancel savings / mo</span><span class="s-value" id="sum-cancel-mo">—</span></li>
+                <li><span class="s-label" data-i18n="sumCancelYr">Cancel savings / yr</span><span class="s-value" id="sum-cancel-yr">—</span></li>
+                <li><span class="s-label" data-i18n="sumAfter">Monthly total after cancelling</span><span class="s-value" id="sum-after">—</span></li>
+              </ul>
+              <p class="breakdown-title" style="margin-top:10px;" data-i18n="sumCancelListTitle">Cancel candidates</p>
+              <ul class="cancel-list" id="sum-cancel-list"></ul>
+            </div>
+
+            <div class="summary-block">
+              <div class="summary-block-head">
+                <h4 class="summary-block-title" data-i18n="sumBlock2">Break-even check</h4>
+                <a class="summary-edit" href="#breakeven" data-i18n="sumEdit2">Edit</a>
+              </div>
+              <p class="summary-big" id="sum-be-per-use">—</p>
+              <p class="summary-sub" data-i18n="sumBePerUseSub">actual cost per use</p>
+              <ul class="summary-list">
+                <li><span class="s-label" data-i18n="sumBeFee">Monthly fee</span><span class="s-value" id="sum-be-fee">—</span></li>
+                <li><span class="s-label" data-i18n="sumBeUses">Uses per month</span><span class="s-value" id="sum-be-uses">—</span></li>
+                <li><span class="s-label" data-i18n="sumBeBreakeven">Minimum uses to break even</span><span class="s-value" id="sum-be-breakeven">—</span></li>
+                <li><span class="s-label" data-i18n="sumBeMonthlySaving">Saves / loses per month</span><span class="s-value" id="sum-be-diff">—</span></li>
+                <li><span class="s-label" data-i18n="sumBeVerdict">Verdict</span><span class="s-value" id="sum-be-verdict">—</span></li>
+              </ul>
+            </div>
+
+            <div class="summary-block">
+              <div class="summary-block-head">
+                <h4 class="summary-block-title" data-i18n="sumBlock3">Annual &amp; sharing</h4>
+                <a class="summary-edit" href="#annual" data-i18n="sumEdit3">Edit</a>
+              </div>
+              <p class="summary-big" id="sum-an-saving">—</p>
+              <p class="summary-sub" data-i18n="sumAnSavingSub">yearly saving with annual billing</p>
+              <ul class="summary-list">
+                <li><span class="s-label" data-i18n="sumAnDiscount">Discount vs monthly</span><span class="s-value" id="sum-an-discount">—</span></li>
+                <li><span class="s-label" data-i18n="sumAnBeMonths">Mid-term break-even</span><span class="s-value" id="sum-an-breakeven">—</span></li>
+                <li><span class="s-label" data-i18n="sumShPerPerson">Shared plan per person</span><span class="s-value" id="sum-sh-per-person">—</span></li>
+                <li><span class="s-label" data-i18n="sumShSaveYr">Shared plan saving / yr</span><span class="s-value" id="sum-sh-save-yr">—</span></li>
+                <li><span class="s-label" data-i18n="sumShVerdict">Shared plan verdict</span><span class="s-value" id="sum-sh-verdict">—</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button type="button" class="btn btn-primary copy-btn" data-tab="summary" data-i18n="sumCopy">Copy report</button>
+            <button type="button" class="btn print-btn" data-tab="summary" data-i18n="sumPrint">Print report</button>
+          </div>
+
+          <div class="gumroad-card">
+            <div class="gumroad-card-text">
+              <p class="gumroad-card-kicker" data-i18n="gumroadKicker">From the same studio</p>
+              <p class="gumroad-card-title" data-i18n="gumroadTitle">2027 Minimalist Budget &amp; Expense Tracker Kit — $5.99</p>
+              <p class="gumroad-card-desc" data-i18n="gumroadDesc">A printable budget and expense tracker (A4, Letter, iPad) to put the money you free up from cancelled subscriptions to work.</p>
+            </div>
+            <div class="gumroad-card-actions">
+              <a class="btn btn-primary" href="https://comealive8.gumroad.com/l/2027-budget-expense-tracker-kit" target="_blank" rel="noopener" data-gumroad="2027-budget-expense-tracker-kit" data-i18n="gumroadBtn">View on Gumroad ↗</a>
+              <a class="btn" href="https://comealive8.gumroad.com" target="_blank" rel="noopener" data-gumroad="store" data-i18n="gumroadStoreBtn">Browse the full store ↗</a>
+            </div>
+          </div>
+
+          <p class="breakdown-title" style="margin-top:16px;" data-i18n="chkTitle">Next steps</p>
+          <ul class="checklist">
+            <li><span class="chk" aria-hidden="true"></span><span data-i18n="chk1">Check the next renewal date for each cancel candidate and cancel before that day.</span></li>
+            <li><span class="chk" aria-hidden="true"></span><span data-i18n="chk2">Cancel directly in the service's own account page and keep the confirmation email.</span></li>
+            <li><span class="chk" aria-hidden="true"></span><span data-i18n="chk3">Switch to annual billing only if you will keep the service past the mid-term break-even month.</span></li>
+            <li><span class="chk" aria-hidden="true"></span><span data-i18n="chk4">If you share a plan, agree who pays and how the others reimburse each month.</span></li>
+          </ul>
+
+          <p class="result-note" data-i18n="sumPrivacy">Privacy: everything you enter stays in this browser (localStorage) and is never sent anywhere. Only anonymous page views and button-click events are counted by Google Analytics (G-DNGVSZ3SN9). This is a household budgeting reference, not financial advice.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-no">FAQ</p>
+          <h2 class="section-title" id="faq-title" data-i18n="faqTitle">Frequently asked questions</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary data-i18n="faq1Q">How is the 5-year opportunity cost calculated?</summary>
+            <p data-i18n="faq1A">The 5-year total is your monthly total × 60. The “5-year if invested at 5%/yr” figure is the future value of investing that monthly amount every month for 60 months at a 5% annual return compounded monthly: monthly amount × ((1 + r)^60 − 1) ÷ r, where r = 5% ÷ 12. It is an illustration only — investment returns are not guaranteed.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq2Q">How do KRW and USD items work together?</summary>
+            <p data-i18n="faq2A">Each item keeps its own currency (KRW or USD). Totals are converted with the exchange rate you set in “1 USD = … KRW” (default 1,400) and shown in the display currency you choose. Switching the display currency also converts the single-amount inputs in the break-even and annual tabs so the meaning stays the same.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq3Q">How is the break-even verdict decided?</summary>
+            <p data-i18n="faq3A">Break-even uses per month = monthly fee ÷ one-off cost per use, rounded up. If your monthly uses are at least 20% above break-even the verdict is “Keep recommended”; if they only just clear break-even it is “Borderline”; below break-even it is “Consider cancelling or paying per use”. With zero uses the subscription is flagged for cancellation.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq4Q">What does “mid-term break-even months” mean?</summary>
+            <p data-i18n="faq4A">It is the number of months you need to keep an annual plan before it costs the same as or less than paying monthly: annual price ÷ monthly price, rounded up. Example: ₩170,000 a year vs ₩17,000 a month breaks even at 10 months. Cancel before that and monthly billing would have been cheaper.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq5Q">Are my subscription details sent anywhere?</summary>
+            <p data-i18n="faq5A">No. All calculations run inside your browser and your list is stored only in this device's localStorage. Only anonymous page views and button-click statistics are collected by Google Analytics (G-DNGVSZ3SN9) — never the amounts or names you enter.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq6Q">Can I install it on my phone and use it offline?</summary>
+            <p data-i18n="faq6A">Yes. Choose “Add to Home screen” or “Install app” in your browser and this site works as an installable web app (PWA). Pages and calculators are cached on the device so they keep working without an internet connection.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Affiliate gear -->
+    <section class="gear-section" id="gear">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-no" data-i18n="gearNo">GEAR</p>
+          <h2 class="section-title" data-i18n="gearTitle">Practical tools to audit, time and trim your recurring costs</h2>
+          <p class="section-sub" data-i18n="gearSub">A plug-in power meter, a rotating Pomodoro desk timer, a cable organizer box, a savings-challenge budget binder and a peel-and-stick monthly wall planner — picked on AliExpress to pair with this calculator.</p>
+        </div>
+        <div class="gear-grid">
+          <a class="gear-card" id="gear-1" data-affiliate="power-meter-plug" href="https://s.click.aliexpress.com/e/_c4nrIxS9" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear1Cat">Power meter</p>
+            <p class="gear-name" data-i18n="gear1Name">Plug-in Power Meter (US 120V, kWh · watt · cost)</p>
+            <p class="gear-desc" data-i18n="gear1Desc">Plugs into a US 120V outlet to show how much electricity a device really uses and what it costs per month — handy for checking always-on gadgets. Check your outlet voltage before buying.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+          <a class="gear-card" id="gear-2" data-affiliate="pomodoro-desk-timer" href="https://s.click.aliexpress.com/e/_c3qBZmCV" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear2Cat">Desk timer</p>
+            <p class="gear-name" data-i18n="gear2Name">Rotating Pomodoro Timer (1–90 min countdown)</p>
+            <p class="gear-desc" data-i18n="gear2Desc">A silent visual countdown timer with 1/3/5/15/30/60/90-minute presets to time focused work, study or screen-time limits.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+          <a class="gear-card" id="gear-3" data-affiliate="cable-organizer-box" href="https://s.click.aliexpress.com/e/_c44bCYlP" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear3Cat">Cable organizer</p>
+            <p class="gear-name" data-i18n="gear3Name">Desktop Cable Organizer Box with Lid</p>
+            <p class="gear-desc" data-i18n="gear3Desc">A lidded storage box that keeps power strips, charger bricks and headphone cords tidy and dust-free on your desk.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+          <a class="gear-card" id="gear-4" data-affiliate="savings-challenge-binder" href="https://s.click.aliexpress.com/e/_c4ejHeUz" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear4Cat">Budget binder</p>
+            <p class="gear-name" data-i18n="gear4Name">100-Envelope Savings Challenge Binder (Budget Planner)</p>
+            <p class="gear-desc" data-i18n="gear4Desc">A reusable cash-envelope binder with a savings tracker to turn the money you save from cancelled subscriptions into an actual fund.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+          <a class="gear-card" id="gear-5" data-affiliate="monthly-wall-planner" href="https://s.click.aliexpress.com/e/_c4okPu1f" target="_blank" rel="sponsored nofollow noopener">
+            <p class="gear-cat" data-i18n="gear5Cat">Wall planner</p>
+            <p class="gear-name" data-i18n="gear5Name">Electrostatic Monthly Wall Planner (5-piece set)</p>
+            <p class="gear-desc" data-i18n="gear5Desc">Peel-and-stick dry-erase monthly planner sheets to write down renewal dates and cancellation deadlines where you will actually see them.</p>
+            <p class="gear-cta" data-i18n="gearCta">View on AliExpress ↗</p>
+          </a>
+        </div>
+        <p class="disclosure" data-i18n="disclosure">Disclosure: As an AliExpress Affiliate, we earn from qualifying purchases at no extra cost to you. 고지: 이 사이트는 알리익스프레스 제휴 프로그램에 참여하고 있으며, 자격 있는 구매가 발생하면 추가 비용 없이 수수료를 받습니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <p class="footer-brand" data-i18n="brand">Subscription &amp; Recurring Cost Audit Lab</p>
+        <p class="footer-text"><span data-i18n="footerText1">Subscription &amp; Recurring Cost Audit Lab — a free calculator by Everyday Smart Living</span></p>
+        <p class="footer-text footer-text-blog">
+          <a href="https://blog.naver.com/come0100" target="_blank" rel="noopener">네이버 블로그</a> ·
+          <a href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">Everyday Smart Living Blog</a>
+        </p>
+        <p class="footer-text">
+          <a href="./privacy.html" data-i18n="legalPrivacy">Privacy Policy</a> ·
+          <a href="./terms.html" data-i18n="legalTerms">Terms of Use</a> ·
+          <a href="./contact.html" data-i18n="legalContact">Contact</a>
+        </p>
+      </div>
+      <div class="footer-links footer-downloads">
+        <p class="footer-links-title" data-i18n="footerShop">Digital downloads &amp; templates</p>
+        <p class="footer-note-inline" data-i18n="footerShopNote">Printable planners, budget trackers, 4K wallpapers and video loops made by the same studio.</p>
+        <ul>
+          <li><a href="https://comealive8.gumroad.com/l/2027-budget-expense-tracker-kit" target="_blank" rel="noopener" data-gumroad="2027-budget-expense-tracker-kit">2027 Minimalist Budget &amp; Expense Tracker Kit</a> <span class="price-tag">$5.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/2027-minimalist-planner" target="_blank" rel="noopener" data-gumroad="2027-minimalist-planner">2027 Minimalist Planner &amp; Calendar</a> <span class="price-tag">$5.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/4k-aesthetic-wallpaper-pack" target="_blank" rel="noopener" data-gumroad="4k-aesthetic-wallpaper-pack">4K Aesthetic Wallpaper Pack (10)</a> <span class="price-tag">$4.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/aesthetic-video-loops-pack" target="_blank" rel="noopener" data-gumroad="aesthetic-vertical-video-loops-pack">Vertical Video Loops Pack (9:16)</a> <span class="price-tag">$5.99</span></li>
+          <li><a href="https://comealive8.gumroad.com/l/race-pace-band-training-log" target="_blank" rel="noopener" data-gumroad="race-pace-band-training-log">Race Pace Band &amp; Training Log (PDF)</a> <span class="price-tag">$5.99</span></li>
+          <li><a class="store-link" href="https://comealive8.gumroad.com" target="_blank" rel="noopener" data-gumroad="store"><span data-i18n="browseStore">Browse the whole store</span> <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <p class="footer-links-title" data-i18n="footerAlso">Also from Everyday Smart Living</p>
+        <ul>
+          <li><a href="https://everydaysmartliving-tips.blogspot.com" target="_blank" rel="noopener">Everyday Smart Living Blog</a></li>
+          <li><a href="https://come0100-jpg.github.io/everyday-smart-tools/" target="_blank" rel="noopener">Everyday Smart Tools</a></li>
+          <li><a href="https://come0100-jpg.github.io/creator-text-tools/" target="_blank" rel="noopener">Creator Text Tools</a></li>
+          <li><a href="https://come0100-jpg.github.io/quick-file-converter/" target="_blank" rel="noopener">Quick File Converter</a></li>
+          <li><a href="https://come0100-jpg.github.io/marathon-pace-lab/" target="_blank" rel="noopener">Marathon Pace &amp; Ability Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/qr-share-kit/" target="_blank" rel="noopener">QR &amp; Share Kit</a></li>
+          <li><a href="https://come0100-jpg.github.io/global-size-unit-converter/" target="_blank" rel="noopener">Global Size &amp; Unit Converter</a></li>
+          <li><a href="https://come0100-jpg.github.io/runlog-shoe-mileage/" target="_blank" rel="noopener">RunLog: Shoe Mileage Tracker</a></li>
+          <li><a href="https://come0100-jpg.github.io/global-trip-cost-planner/" target="_blank" rel="noopener">Global Trip Cost &amp; Spot Planner</a></li>
+          <li><a href="https://come0100-jpg.github.io/kr-benefit-calculator/" target="_blank" rel="noopener">KR Benefit &amp; Allowance Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/pay-loan-lab/" target="_blank" rel="noopener">Pay &amp; Loan Lab</a></li>
+          <li><a href="https://come0100-jpg.github.io/calorie-fasting-lab/" target="_blank" rel="noopener">Daily Calorie, Fasting &amp; Hydration Lab</a></li>
+        </ul>
+      </div>
+      <p class="footer-note" data-i18n="footerNote">All calculations run inside your browser and the values you enter are never sent anywhere. Store links go to Gumroad and product links are AliExpress affiliate links; your inputs are not shared with them. Only anonymous page-view and interaction statistics are collected by Google Analytics (G-DNGVSZ3SN9). This site offers general household budgeting references only.</p>
+    </div>
+    <div class="container footer-bottom">
+      <p class="footer-copy">© <span id="year">2026</span> Everyday Smart Living</p>
+      <p class="footer-copy" data-i18n="footerTagline">Audit your subscriptions, find your break-even.</p>
+    </div>
+  </footer>
+
+  <div id="print-summary" aria-hidden="true"></div>
+
+  <noscript>
+    <p style="text-align:center;padding:1rem;">Subscription &amp; Recurring Cost Audit Lab needs JavaScript to calculate. Nothing you enter is sent anywhere.</p>
+  </noscript>
+
+  <script src="app.js?v=20261221a"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "Subscription & Recurring Cost Audit Lab — Subscription Audit & Break-even Calculator",
+  "short_name": "Subscription Audit Lab",
+  "description": "Audit subscriptions and recurring bills: monthly, yearly and 5-year totals, cancel savings, break-even cost per use, monthly vs annual and shared plan comparison. Works offline.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "en",
+  "dir": "ltr",
+  "theme_color": "#4338ca",
+  "background_color": "#f5f6ff",
+  "categories": ["finance", "productivity", "utilities"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
