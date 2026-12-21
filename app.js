@@ -1410,6 +1410,9 @@
     // recalc on any input/change inside a tab panel or the currency bar
     function onFormChange(e) {
       if (!e.target) { return; }
+      // A radio fires "input" before "change": let onCurrencyChange convert the money
+      // inputs first instead of recalculating with the new currency prematurely.
+      if (e.type === 'input' && e.target.name === 'cur-display') { return; }
       if (e.target.closest && (e.target.closest('.tab-panel') || e.target.closest('.currency-bar'))) {
         recalcAll();
         saveData();
