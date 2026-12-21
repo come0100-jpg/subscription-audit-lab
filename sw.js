@@ -3,12 +3,12 @@
  * the latest deploy; offline visitors still get the cached calculators).
  * External requests (Google Analytics, etc.) pass straight through and are never cached.
  */
-var CACHE_NAME = 'sal-v4';
+var CACHE_NAME = 'sal-v5';
 var APP_SHELL = [
   './',
   './index.html',
-  './style.css?v=20261221d',
-  './app.js?v=20261221d',
+  './style.css?v=20261221e',
+  './app.js?v=20261221e',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',

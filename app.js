@@ -955,7 +955,7 @@
     html += '<p class="print-meta">' + esc(todayLabel()) + ' · Subscription &amp; Recurring Cost Audit Lab</p>';
 
     html += '<h2>' + esc(t('sumBlock1')) + '</h2>';
-    html += '<table><thead><tr><th>' + esc(t('printItem')) + '</th><th>' + esc(t('printCat')) + '</th><th>' + esc(t('printPrice')) + '</th><th>' + esc(t('printStatus')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    html += '<table class="items-table"><colgroup><col style="width:34%"><col style="width:22%"><col style="width:24%"><col style="width:20%"></colgroup><thead><tr><th>' + esc(t('printItem')) + '</th><th>' + esc(t('printCat')) + '</th><th>' + esc(t('printPrice')) + '</th><th>' + esc(t('printStatus')) + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
     html += '<p class="print-total">' + esc(t('auditMonthlyLabel')) + ': ' + esc(fmtKrw(a.total)) + ' · ' + esc(t('sumYearly')) + ': ' + esc(fmtKrw(a.total * 12)) + ' · ' + esc(t('sum5y')) + ': ' + esc(fmtKrw(a.total * 60)) + '</p>';
     html += '<table><tbody>';
     html += '<tr><th>' + esc(t('audit5yInvest')) + '</th><td>' + esc(fmtKrw(futureValue(a.total, INVEST_RATE / 12, INVEST_MONTHS))) + '</td></tr>';

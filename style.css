@@ -357,6 +357,8 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
 .print-sheet table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
 .print-sheet th, .print-sheet td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; vertical-align: top; }
 .print-sheet th { background: #f4f4f4; width: 42%; }
+.print-sheet .items-table th { width: auto; background: #f4f4f4; }
+.print-sheet .items-table td, .print-sheet .items-table th { white-space: normal; word-break: keep-all; }
 .print-sheet .print-total { font-size: 16px; font-weight: 800; margin: 8px 0; }
 .print-sheet .print-fine { margin-top: 14px; font-size: 11px; color: #555; line-height: 1.5; }
 
