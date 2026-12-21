@@ -565,13 +565,19 @@ html[lang="en"] .only-en.inline, html[lang="en"] span.only-en { display: inline 
 .preset-panel { margin: 0 0 14px; padding: 12px 12px 4px; border: 1px dashed var(--line-strong); border-radius: var(--radius-sm); background: var(--accent-soft-2); }
 .preset-panel-title { margin: 0 0 8px; font-size: 12.5px; font-weight: 800; color: var(--accent-strong); }
 .preset-row { margin: 0 0 10px; }
-.item-head, .item-row {
-  display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1.02fr) 92px 84px 62px 32px;
+.item-head { display: none; }
+.item-row {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) 92px 84px 76px;
+  grid-template-areas: "name name name remove" "cat price cur cancel";
   gap: 6px; align-items: center;
+  padding: 8px 0; border-top: 1px solid var(--line);
 }
-.item-head { padding: 0 2px 4px; font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: .02em; }
-.item-head span:nth-child(3) { text-align: right; }
-.item-row { padding: 6px 0; border-top: 1px solid var(--line); }
+.item-row .item-name { grid-area: name; }
+.item-row .item-cat { grid-area: cat; }
+.item-row .item-price { grid-area: price; }
+.item-row .item-cur { grid-area: cur; }
+.item-row .item-cancel-wrap { grid-area: cancel; justify-self: end; }
+.item-row .item-remove { grid-area: remove; justify-self: end; }
 .item-row input[type="text"], .item-row select, .item-row input[type="number"] {
   width: 100%; height: 38px; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: 10px;
   background: var(--bg); color: var(--ink); font-size: 13px; font-weight: 600; outline: none; min-width: 0;
@@ -631,14 +637,9 @@ html[data-theme="dark"] .verdict-cancel { background: #3b1212; }
 .gumroad-card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .checklist li .chk { border-radius: 4px; }
 @media (max-width: 860px) {
-  .item-head { display: none; }
   .item-row { grid-template-columns: minmax(0, 1fr) 84px 56px; grid-template-areas: "name name name" "cat price cur" "cancel cancel remove"; row-gap: 6px; padding: 10px 6px; }
-  .item-row .item-name { grid-area: name; }
-  .item-row .item-cat { grid-area: cat; }
-  .item-row .item-price { grid-area: price; }
-  .item-row .item-cur { grid-area: cur; }
-  .item-row .item-cancel-wrap { grid-area: cancel; }
-  .item-row .item-remove { grid-area: remove; justify-self: end; width: 100%; height: 32px; }
+  .item-row .item-cancel-wrap { justify-self: start; }
+  .item-row .item-remove { justify-self: end; width: 100%; height: 32px; }
 }
 @media (max-width: 960px) {
   .summary-report { grid-template-columns: 1fr; }
